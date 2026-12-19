@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filtro decisório</title>
+<meta name="description" content="Filtro decisório para quem lidera: descubra se você decide, passa para a equipe ou leva para o chefe, com a mensagem pronta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ece0;--card:#fbf8f1;--ink:#1b1f17;--mut:#5d5f52;--line:#ddd5c3;--dark:#151a12;--gold:#d9b45a;--green:#2f7a45;--blue:#2d5d8a;--gray:#77796c;--red:#a5432f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h2{font-size:28px;font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+.lead{color:var(--mut);margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.how div{background:var(--dark);color:#f3efe2;border-radius:14px;padding:12px 14px;font-size:15px}
+.how b{display:block;font:800 22px/1.1 "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.step{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+label.t,.k{font-weight:600;display:block}
+label.t{margin:14px 0 6px}
+.in{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;font:17px Barlow,sans-serif;padding:10px 14px;color:var(--ink)}
+textarea.in{min-height:70px;resize:vertical}
+.in:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:0 16px;font:600 15px Barlow,sans-serif;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--dark)}
+.sub{color:var(--mut);font-size:15px;margin:4px 0 6px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q .h{font-size:14px;color:var(--mut);margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.opts button{height:48px;border:1px solid var(--line);background:#fff;border-radius:10px;font:700 19px "Barlow Condensed",sans-serif;cursor:pointer;color:var(--ink)}
+.opts button[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.grp{margin-top:10px;font:800 20px "Barlow Condensed",sans-serif;color:var(--mut)}
+.res{margin-top:22px;background:var(--dark);color:#f3efe2;border-radius:18px;padding:20px}
+.res .wait{color:#cfcab8}
+.verd{font:800 clamp(36px,8vw,54px)/1 "Barlow Condensed",sans-serif;margin-top:6px}
+.why{color:#d8d3c2;margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.mx{position:relative;aspect-ratio:1;border:1px solid #3a4233;border-radius:12px;overflow:hidden;background:#1b2117}
+.mx .q4{position:absolute;font:700 13px/1.15 Barlow,sans-serif;color:#8f8b78;padding:8px;max-width:50%}
+.mx .q4.on{color:#f3efe2}
+.mx .vl,.mx .hl{position:absolute;background:#4a5341}
+.mx .vl{top:0;bottom:0;width:1px}
+.mx .hl{left:0;right:0;height:1px}
+.mx .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(217,180,90,.25)}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:#8f8b78;margin-top:6px}
+.meter{margin-top:4px}
+.meter p{display:flex;justify-content:space-between;font-size:14px;color:#cfcab8}
+.meter p b{font:800 22px "Barlow Condensed",sans-serif;color:#f3efe2}
+.bar{height:8px;background:#2e3528;border-radius:4px;margin:4px 0 12px;position:relative;overflow:visible}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--gold)}
+.bar s{position:absolute;top:-4px;width:2px;height:16px;background:#f3efe2}
+.note{font-size:14px;color:#cfcab8;margin-top:2px}
+.warn{background:#3a2a1c;border:1px solid #7a5530;color:#f3dcc0;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:15px}
+.weak{margin-top:18px}
+.weak li{margin:8px 0;color:#d8d3c2;font-size:15px}
+.weak li b{color:#f3efe2}
+.weak ol{padding-left:20px;margin:6px 0 0}
+.good{color:#9fd8a9;font-size:15px;margin-top:6px}
+.lk{color:var(--gold);font-weight:700}
+.plan{margin-top:20px;background:var(--card);color:var(--ink);border-radius:14px;padding:16px}
+.plan .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:0;padding:0 18px;font:700 16px Barlow,sans-serif;cursor:pointer;background:var(--gold);color:var(--dark);text-decoration:none}
+.btn.d{background:var(--dark);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.l{background:transparent;color:#f3efe2;border:1px solid #5d6553}
+.log{margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font:800 28px "Barlow Condensed",sans-serif;color:var(--ink)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.it.due{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,180,90,.35)}
+.it .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.it b.n{font:700 21px "Barlow Condensed",sans-serif}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;color:#fff;white-space:nowrap}
+.it .m{font-size:14px;color:var(--mut);margin-top:4px}
+.it .rv{margin-top:10px;font-weight:600}
+.it .rv .chips button{min-height:38px;font-size:14px}
+.x{border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;line-height:1;padding:0 4px}
+.empty{color:var(--mut);margin-top:8px}
+.mini{position:fixed;left:0;right:0;bottom:0;background:var(--dark);color:#f3efe2;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:600;gap:10px;z-index:5}
+.mini a{color:var(--gold)}
+.mini[hidden]{display:none}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.foot{margin-top:40px;font-size:13px;color:var(--mut)}
+.tl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.tl a{color:var(--ink);font-weight:600}
+@media (max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.mx{max-width:340px}.plan .row2{grid-template-columns:minmax(0,1fr)}}
+@media print{.mini,.toast,.row,.log,.foot,#form{display:none!important}body{background:#fff}.res{color:#000;background:#fff;border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Decido agora, delego ou levo para o chefe?</h1>
+<p class="lead">Em 5 minutos você descobre se essa decisão é mesmo sua, se você está pronto para tomá-la e qual é o próximo passo. No fim sai uma mensagem pronta para mandar à equipe ou ao seu chefe.</p>
+<div class="how"><div><b>1. Quanto pesa?</b>Se pesa pouco, alguém da equipe pode resolver.</div><div><b>2. Você está pronto?</b>Clareza, experiência e controle dizem se dá para decidir bem agora.</div><div><b>3. Cabe no seu limite?</b>Se passa do que você combinou com o chefe, ela sobe. Com a sua recomendação junto.</div></div>
+
+<div id="form">
+<div class="card">
+<p class="step">Passo 1 · A decisão</p>
+<label class="t" for="dn">Qual decisão você precisa tomar?</label>
+<input class="in" id="dn" data-f="n" placeholder="Ex.: Contratar mais um vendedor" maxlength="120" autocomplete="off">
+<p class="sub" style="margin-top:6px">Escreva em uma frase. É um problema real ou só um incômodo do momento?</p>
+<p class="k" style="margin-top:14px">Até quando precisa decidir?</p>
+<div class="chips" data-c="prazo"></div>
+<p class="k" style="margin-top:14px">Se der errado, dá para voltar atrás?</p>
+<div class="chips" data-c="rev"></div>
+<p class="k" style="margin-top:14px">Você pode decidir isso sem pedir autorização?</p>
+<div class="chips" data-c="lm"></div>
+</div>
+
+<div class="card checks">
+<p class="step">Passo 2 · Cabeça fria</p>
+<p class="sub">Antes, respire em caixa: puxe o ar em 4 segundos, segure 4, solte em 4 e segure 4. Repita 5 vezes.</p>
+<p class="sub">Depois, marque o que ainda for verdade. Ninguém vê, só você.</p>
+<div id="cf"></div>
+</div>
+
+<div id="qs"></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"></div>
+
+<section class="log" id="logsec">
+<h2>Seu diário de decisões</h2>
+<p class="lead">Guarde cada decisão com a data para revisar. Quando a data chegar, diga se deu certo. Com o tempo você vê a sua taxa de acerto. Fica salvo só neste aparelho.</p>
+<div id="log"></div>
+</section>
+
+<div class="foot"><p>Ferramenta para líderes · Sargento Bittencourt</p><div class="tl"><a href="../plano-3c/">Plano 3C do líder</a></div></div>
+</div>
+<div class="mini" id="mini"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const P3="../plano-3c/";
+const LM=[["dentro","Sim, posso"],["passa","Não, passa do meu limite"],["combinar","Não sei, nunca combinamos"]];
+const PRAZO=[["hoje","Hoje"],["semana","Esta semana"],["mes","Este mês"],["sem","Sem prazo"]];
+const REV=[["sim","Sim, fácil",60],["parte","Em parte",70],["nao","Não, é difícil desfazer",80]];
+const CF=[["cansado","Estou cansado ou dormi mal"],["emocao","Estou com raiva, medo ou ansioso"],["pressao","Alguém está me pressionando para responder agora"],["livrar","Quero decidir só para me livrar do problema"]];
+/* [id, pergunta, dica, o que fazer quando a nota é baixa] */
+const PESO=[
+ ["p1","Mexe com dinheiro relevante para a empresa ou para a sua área?","Pense no valor em jogo: quanto entra, quanto sai ou quanto se perde."],
+ ["p2","Afeta clientes importantes, a reputação ou pessoas-chave da equipe?","Quanto mais gente importante sente o efeito, mais pesa."],
+ ["p3","Se você não fizer nada, o prejuízo é alto?","Às vezes ficar parado custa mais caro do que errar."],
+ ["p4","Ajuda a sua área a bater a meta?","Decisão fora da meta tira energia do que importa."],
+ ["p5","O ganho esperado compensa o esforço e a complexidade?","Projeto complicado para ganho pequeno não vale a sua energia."]];
+const PRONTO=[
+ ["Clareza",[
+  ["c1","Você tem fatos e números, e não só opinião?","Custo, retorno esperado, prazo: o que dá para medir.","Levante os números antes: custo, retorno esperado e prazo. Peça para alguém da equipe trazer em 48 horas."],
+  ["c2","Você comparou pelo menos duas opções?","Quem olha uma saída só não está decidindo, está aceitando.","Escreva pelo menos mais uma opção, nem que seja \"não fazer nada\" ou \"fazer pela metade\", e compare."],
+  ["c3","Você sabe qual é o pior cenário e quanto ele custa?","Se o pior acontecer, a sua área aguenta?","Escreva o pior cenário e o valor dele. Se a sua área não aguenta esse valor, diminua o tamanho da aposta."]]],
+ ["Experiência",[
+  ["e1","Você ou alguém de confiança já resolveu algo parecido e deu certo?","Histórico prático conta como inteligência.","Ligue para alguém que já passou por isso. Uma conversa de 20 minutos economiza meses de erro."],
+  ["e2","Alguém experiente e de confiança concorda com você?","Uma visão de fora enxerga o que você não vê.","Mostre a decisão para uma pessoa de fora que entende do assunto e peça para ela achar o furo."],
+  ["e3","Mesmo sem todos os dados, o momento parece certo?","A sua leitura da situação também conta.","Defina o sinal que você está esperando e uma data limite para esperar por ele."]]],
+ ["Controle",[
+  ["k1","O resultado depende mais da sua equipe do que de outras áreas ou de gente de fora?","Outra área, fornecedor, clima e trânsito você não controla.","Liste do que você depende de fora e crie um plano B para o item mais arriscado."],
+  ["k2","Você tem equipe, verba e tempo para executar?","Decisão sem gente, dinheiro ou tempo para fazer vira promessa.","Confirme quem executa, quanto custa e quanto tempo leva antes de anunciar a decisão."],
+  ["k3","Se der errado, dá para perceber e corrigir rápido?","Quanto mais rápido você corrige, menor o risco.","Defina um número para acompanhar e um ponto de parada: se não acontecer X até a data Y, você corrige ou volta atrás."]]]];
+const ALLP=PRONTO.flatMap(g=>g[1]);
+const NQ=PESO.length+ALLP.length;
+const V={
+ agora:{t:"Decidir agora",c:"var(--green)",w:"Pesa, você tem base e ela cabe no seu limite. Essa decisão é sua: decida e comunique hoje.",ph:"Ex.: Mudar a escala e avisar a equipe na reunião de segunda"},
+ buscar:{t:"Buscar o que falta",c:"var(--gold)",w:"Pesa muito, mas ainda faltam elementos. Resolva os pontos fracos abaixo e decida dentro do prazo.",ph:"Ex.: Levantar o custo da hora extra até quinta"},
+ protegido:{t:"Decidir hoje, com proteção",c:"var(--gold)",w:"Pesa muito, faltam elementos e o prazo é hoje. Escolha a opção mais fácil de desfazer, limite o valor em jogo e marque a revisão.",ph:"Ex.: Testar a nova escala por uma semana antes de fixar"},
+ delegar:{t:"Delegar",c:"var(--blue)",w:"Pesa pouco para ficar com você. Passe para alguém da equipe com regra clara: até onde a pessoa decide sozinha e quando sobe para você.",ph:"Ex.: Passar a troca de turno para quem cuida da escala"},
+ chefe:{t:"Levar para o chefe",c:"var(--gold)",w:"",ph:"Ex.: Trocar a transportadora a partir de janeiro"},
+ nao:{t:"Não priorizar agora",c:"var(--gray)",w:"Pesa pouco e falta base. Guarde a ideia e só volte a ela se o cenário mudar. A sua energia vale mais em outra frente.",ph:"Ex.: Rever em 90 dias se o cenário mudar"}};
+const KEY="filtro-lider-v1",LOG="filtro-lider-log";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const br=s=>s?s.split("-").reverse().join("/"):"";
+const blank=()=>({n:"",prazo:"",rev:"",lm:"",sit:"",risk:"",cf:{},a:{},step:"",who:"",until:"",how:"",revd:""});
+let st=blank();try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const logs=()=>{try{return JSON.parse(localStorage.getItem(LOG))||[]}catch(e){return []}};
+const setLogs=L=>{try{localStorage.setItem(LOG,JSON.stringify(L.slice(0,100)))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+const qHtml=q=>`<div class="q"><p class="k">${q[1]}</p><p class="h">${q[2]}</p><div class="opts" role="group" aria-label="Nota de 1 a 5">${[1,2,3,4,5].map(v=>`<button type="button" data-q="${q[0]}" data-v="${v}" aria-pressed="${st.a[q[0]]===v}">${v}</button>`).join("")}</div><div class="ends"><span>1 · nada</span><span>5 · totalmente</span></div></div>`;
+const chips=(name,list)=>list.map(o=>`<button type="button" data-ch="${name}" data-v="${o[0]}" aria-pressed="${st[name]===o[0]}">${o[1]}</button>`).join("");
+const calc=()=>{
+ const sum=l=>l.reduce((a,q)=>a+(st.a[q[0]]||0),0),cnt=l=>l.filter(q=>st.a[q[0]]).length;
+ const peso=Math.round(sum(PESO)/(PESO.length*5)*100),pront=Math.round(sum(ALLP)/(ALLP.length*5)*100);
+ const done=cnt(PESO)+cnt(ALLP)+(st.prazo?1:0)+(st.rev?1:0)+(st.lm?1:0),total=NQ+3;
+ const lim=(REV.find(r=>r[0]===st.rev)||REV[1])[2];
+ let v=null,pos=null;if(done===total){const alto=peso>=60,ok=pront>=lim,meu=st.lm==="dentro";pos=alto?(ok?"agora":"buscar"):(ok?"delegar":"nao");
+  v=alto?(ok?(meu?"agora":"chefe"):(st.prazo==="hoje"?(meu?"protegido":"chefe"):"buscar")):(ok?(st.lm==="passa"?"chefe":"delegar"):"nao")}
+ const weak=ALLP.filter(q=>(st.a[q[0]]||0)<=3).sort((a,b)=>st.a[a[0]]-st.a[b[0]]).slice(0,3);
+ const groups=PRONTO.map(g=>[g[0],Math.round(sum(g[1])/(g[1].length*5)*100)]);
+ return {peso,pront,lim,done,total,v,pos,weak,groups,cf:CF.filter(c=>st.cf[c[0]])}};
+const draw=()=>{
+ $("dn").value=st.n;
+ document.querySelector('[data-c="prazo"]').innerHTML=chips("prazo",PRAZO);
+ document.querySelector('[data-c="rev"]').innerHTML=chips("rev",REV);
+ document.querySelector('[data-c="lm"]').innerHTML=chips("lm",LM);
+ $("cf").innerHTML=CF.map(c=>`<label><input type="checkbox" data-cf="${c[0]}" ${st.cf[c[0]]?"checked":""}>${c[1]}</label>`).join("");
+ $("qs").innerHTML=`<div class="card"><p class="step">Passo 3 · Quanto essa decisão pesa?</p><p class="sub">Dê uma nota de 1 a 5. Aqui você descobre se ela merece o seu tempo.</p>${PESO.map(qHtml).join("")}</div>
+ <div class="card"><p class="step">Passo 4 · Você está pronto para decidir?</p><p class="sub">Clareza, experiência e controle. Notas baixas viram tarefas no final.</p>${PRONTO.map(g=>`<p class="grp">${g[0]}</p>${g[1].map(qHtml).join("")}`).join("")}</div>`;
+ render()};
+const meter=(lab,val,mark,note)=>`<div class="meter"><p><span>${lab}</span><b>${val}%</b></p><div class="bar"><i style="width:${val}%"></i><s style="left:${mark}%"></s></div>${note?`<p class="note">${note}</p>`:""}</div>`;
+const render=()=>{
+ const r=calc(),m=$("mini");
+ if(!r.v){
+  $("res").innerHTML=`<p class="step" style="color:#8f8b78">Resultado</p><h3 style="margin-top:6px">Faltam ${r.total-r.done} respostas</h3><p class="wait" style="margin-top:6px">Responda o prazo, se dá para voltar atrás, se você pode decidir e as ${NQ} notas. O resultado aparece aqui.</p><div class="bar" style="margin-top:12px"><i style="width:${r.done/r.total*100}%"></i></div>`;
+  m.innerHTML=`<span>Faltam ${r.total-r.done} respostas</span><a href="#res">Ver resultado</a>`;
+ }else{
+  const V0=V[r.v],x=r.pront,y=r.peso,ch=r.v==="chefe",sobe=st.lm!=="dentro";
+  const why=ch?(r.pos==="buscar"?"Pesa, ainda faltam elementos, o prazo é hoje e a decisão não é só sua. Avise o chefe agora: diga o que já sabe, o que falta e o que você recomenda.":r.pos==="delegar"?"Pesa pouco, mas passa do seu limite. Leve com a sua recomendação e já peça para esse tipo de decisão ficar com você.":st.lm==="combinar"?"Pesa, você tem base, mas o limite nunca foi combinado. Leve a solução pronta e aproveite para combinar até onde você decide.":"Pesa e você tem base, mas passa do seu limite. Leve a solução pronta, não só o problema."):r.v==="buscar"&&sobe?"Pesa muito e vai precisar do chefe. Resolva os pontos fracos abaixo antes de levar: com eles, a conversa fica mais curta.":V0.w;
+  if(!st.revd){st.revd=plus(r.v==="nao"?90:30)}
+  const quad=[["buscar","Buscar o que falta",`left:0;top:0`],["agora",sobe?"Levar ao chefe":"Decidir agora",`right:0;top:0;text-align:right`],["nao","Não priorizar",`left:0;bottom:0`],["delegar",st.lm==="passa"?"Levar ao chefe":"Delegar",`right:0;bottom:0;text-align:right`]];
+  const revTxt=(REV.find(q=>q[0]===st.rev)||REV[1]);
+  const press=r.cf.length?`<div class="warn"><b>Sinal de pressão:</b> você marcou ${r.cf.map(c=>c[1].toLowerCase()).join("; ")}. ${st.prazo==="hoje"?"Antes de bater o martelo, saia 10 minutos de perto do problema e releia esta ficha.":"Se o prazo deixar, espere 24 horas antes de bater o martelo. Decisão grande não se toma com a cabeça quente."}</div>`:"";
+  const irrev=st.rev==="nao"&&(r.v==="agora"||r.v==="protegido")?`<div class="warn">Decisão difícil de desfazer: antes de anunciar, mostre para uma pessoa de confiança e peça para ela achar o furo.</div>`:"";
+  const deleg=r.v==="delegar"?`<p class="why" style="margin-top:12px">Use o <a class="lk" href="${P3}" target="_blank" rel="noopener">Plano 3C</a> para escrever a regra: o que a pessoa faz na hora, qual é o plano B e o que sobe para você.${st.lm==="combinar"?" E combine com o seu chefe que esse tipo de assunto fica com a sua equipe.":""}</p>`:"";
+  const weak=r.weak.length&&r.v!=="nao"&&r.v!=="delegar"?`<div class="weak"><h3>${r.v==="agora"?"Para decidir ainda melhor":ch?"O que o chefe pode perguntar":"O que falta para decidir"}</h3><ol>${r.weak.map(q=>`<li><b>${q[1]}</b> (nota ${st.a[q[0]]})<br>${q[3]}</li>`).join("")}</ol></div>`:(r.v==="agora"&&!r.weak.length?`<p class="good">Nenhum ponto fraco: todas as notas de prontidão estão em 4 ou 5.</p>`:"");
+  $("res").innerHTML=`<p class="step" style="color:#8f8b78">Resultado${st.n.trim()?` · ${esc(st.n.trim())}`:""}</p>
+  <div class="verd" style="color:${V0.c==="var(--gold)"?"var(--gold)":"#f3efe2"}">${V0.t}</div><p class="why">${why}</p>${press}${irrev}${deleg}
+  <div class="grid2"><div><div class="mx" aria-label="Mapa da decisão">${quad.map(q=>`<span class="q4 ${q[0]===r.pos?"on":""}" style="${q[2]}">${q[1]}</span>`).join("")}<span class="vl" style="left:${r.lim}%"></span><span class="hl" style="bottom:60%"></span><span class="dot" style="left:${Math.min(97,Math.max(3,x))}%;top:${100-Math.min(97,Math.max(3,y))}%"></span></div><div class="ax"><span>← menos pronto</span><span>↑ pesa mais</span><span>mais pronto →</span></div><p class="note" style="color:#8f8b78;margin-top:4px">O ponto amarelo é esta decisão. A linha de pé muda conforme dá ou não para voltar atrás.</p></div>
+  <div>${meter("Peso da decisão",r.peso,60,"Acima de 60%, ela merece o seu tempo.")}${meter("Prontidão",r.pront,r.lim,`Você precisa de ${r.lim}% porque, se der errado, ${revTxt[0]==="sim"?"dá para voltar atrás fácil":revTxt[0]==="parte"?"dá para voltar atrás em parte":"é difícil desfazer"}.`)}${r.groups.map(g=>`<p class="note" style="display:flex;justify-content:space-between"><span>${g[0]}</span><span>${g[1]}%</span></p>`).join("")}</div></div>
+  ${weak}
+  <div class="plan"><h3>Próximo passo</h3><p class="sub">${ch?"Preencha e mande. O chefe recebe a situação, a sua recomendação e o prazo.":"Decisão sem responsável e sem data não sai do papel."}</p>
+  ${ch?`<label class="t" for="f-sit">O que está acontecendo?</label><input class="in" id="f-sit" data-f="sit" placeholder="Ex.: A transportadora atrasou 4 entregas neste mês" value="${esc(st.sit)}" maxlength="200">`:""}
+  <label class="t" for="f-step">${ch?"O que você recomenda?":"O que vai ser feito?"}</label><input class="in" id="f-step" data-f="step" placeholder="${esc(V0.ph)}" value="${esc(st.step)}" maxlength="160">
+  ${ch?`<label class="t" for="f-risk">O que acontece se ninguém decidir?</label><input class="in" id="f-risk" data-f="risk" placeholder="Ex.: Mais clientes vão cancelar" value="${esc(st.risk)}" maxlength="160">`:""}
+  <div class="row2"><div><label class="t" for="f-who">${ch?"Quem faz, se for aprovado?":"Quem faz?"}</label><input class="in" id="f-who" data-f="who" placeholder="Ex.: Eu / Carla do financeiro" value="${esc(st.who)}" maxlength="60"></div><div><label class="t" for="f-until">${ch?"Precisa da resposta até":"Até quando?"}</label><input class="in" type="date" id="f-until" data-f="until" value="${esc(st.until)}"></div></div>
+  <label class="t" for="f-how">Como você vai saber se deu certo?</label><input class="in" id="f-how" data-f="how" placeholder="Ex.: Nenhum atraso por 30 dias" value="${esc(st.how)}" maxlength="160">
+  <label class="t" for="f-revd">Quando revisar se deu certo?</label><input class="in" type="date" id="f-revd" data-f="revd" value="${esc(st.revd)}">
+  <div class="row"><button class="btn d" type="button" id="keep">Guardar no diário</button><button class="btn g" type="button" id="wa">${ch?"Mandar para o chefe":"Mandar no WhatsApp"}</button><button class="btn g" type="button" id="cp">${ch?"Copiar mensagem":"Copiar ficha"}</button></div></div>
+  <div class="row"><button class="btn l" type="button" id="new">Nova decisão</button></div>`;
+  m.innerHTML=`<span>${V0.t}</span><a href="#res">Ver resultado</a>`;
+ }
+ const vis=()=>{m.hidden=$("res").getBoundingClientRect().top<innerHeight};vis();
+ save()};
+addEventListener("scroll",()=>{$("mini").hidden=$("res").getBoundingClientRect().top<innerHeight},{passive:true});
+const ficha=()=>{const r=calc(),V0=V[r.v],L=[];
+ if(r.v==="chefe"){L.push("Preciso da sua decisão: "+(st.n.trim()||"[escreva a decisão]"));
+  if(st.sit.trim())L.push("O que está acontecendo: "+st.sit.trim());
+  if(st.step.trim())L.push("O que eu recomendo: "+st.step.trim());
+  if(st.risk.trim())L.push("Se ninguém decidir: "+st.risk.trim());
+  if(st.who.trim())L.push("Quem faz, se você aprovar: "+st.who.trim());
+  if(st.how.trim())L.push("Como vamos saber se deu certo: "+st.how.trim());
+  if(st.until)L.push("Preciso da resposta até: "+br(st.until));
+  if(st.lm==="combinar"||r.pos==="delegar")L.push("","Podemos combinar até que limite eu resolvo casos como este sem precisar trazer para você?");
+  return L.join("\n")}
+ L.push("FICHA DE DECISÃO");L.push("Decisão: "+(st.n.trim()||"sem nome"));L.push("Resultado: "+V0.t);
+ L.push(`Peso ${r.peso}% · Prontidão ${r.pront}% (precisa de ${r.lim}%)`);
+ if(st.step)L.push("Próximo passo: "+st.step+(st.who?" · Quem: "+st.who:"")+(st.until?" · Até: "+br(st.until):""));
+ if(st.how)L.push("Como saber se deu certo: "+st.how);
+ if(st.revd)L.push("Revisar em: "+br(st.revd));
+ if(r.weak.length&&r.v!=="nao"&&r.v!=="delegar")L.push("Pontos fracos: "+r.weak.map(q=>q[1]).join(" | "));
+ L.push("Filtro decisório · Sargento Bittencourt");return L.join("\n")};
+const drawLog=()=>{
+ const L=logs(),t=today(),rev=L.filter(x=>x.out),ok=rev.filter(x=>x.out==="ok").length,part=rev.filter(x=>x.out==="parte").length;
+ const due=L.filter(x=>!x.out&&x.revd&&x.revd<=t).length;
+ const OUT={ok:["Deu certo","var(--green)"],parte:["Deu em parte","var(--gold)"],nao:["Não deu","var(--red)"]};
+ $("log").innerHTML=(L.length?`<div class="stats"><div><b>${L.length}</b>decisões guardadas</div><div><b>${rev.length?Math.round((ok+part/2)/rev.length*100)+"%":"–"}</b>de acerto nas revisadas</div><div><b>${due}</b>esperando revisão</div></div>`:"")+
+ (L.length?L.map((x,i)=>{const vv=V[x.v]||{t:x.b||"",c:"var(--gray)"},isDue=!x.out&&x.revd&&x.revd<=t;
+  return `<div class="it ${isDue?"due":""}"><div class="top"><b class="n">${esc(x.n)}</b><button class="x" type="button" data-del="${i}" aria-label="Remover">×</button></div>
+  <span class="tag" style="background:${vv.c==="var(--gold)"?"#9a7a2c":vv.c}">${esc(vv.t)}</span>${x.out?` <span class="tag" style="background:${OUT[x.out][1]==="var(--gold)"?"#9a7a2c":OUT[x.out][1]}">${OUT[x.out][0]}</span>`:""}
+  <p class="m">${esc(x.d)}${x.peso!=null?` · peso ${x.peso}% · prontidão ${x.pront}%`:x.t!=null?` · ${x.t} pontos`:""}</p>
+  ${x.step?`<p class="m">Próximo passo: ${esc(x.step)}${x.who?" · "+esc(x.who):""}${x.until?" · até "+br(x.until):""}</p>`:""}
+  ${x.how?`<p class="m">Deu certo se: ${esc(x.how)}</p>`:""}
+  ${x.out?"":x.revd?`<div class="rv">${isDue?"Hora de revisar: como foi?":"Revisar em "+br(x.revd)}${isDue?`<div class="chips">${Object.entries(OUT).map(([k,o])=>`<button type="button" data-out="${k}" data-i="${i}">${o[0]}</button>`).join("")}</div>`:""}</div>`:""}</div>`}).join(""):`<p class="empty">Nenhuma decisão guardada ainda.</p>`)};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.q){st.a[b.dataset.q]=+b.dataset.v;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}
+ else if(b.dataset.ch){st[b.dataset.ch]=b.dataset.v;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}
+ else if(b.id==="new"){if(!confirm("Começar uma nova decisão? As respostas desta serão apagadas. Se quiser guardar, use Guardar no diário antes."))return;st=blank();draw();scrollTo({top:0,behavior:"smooth"})}
+ else if(b.id==="keep"){const r=calc(),L=logs();L.unshift({n:st.n.trim()||"Decisão sem nome",d:new Date().toLocaleDateString("pt-BR"),v:r.v,peso:r.peso,pront:r.pront,step:st.step,who:st.who,until:st.until,how:st.how,revd:st.revd});setLogs(L);drawLog();toast("Guardada no diário. Revise em "+br(st.revd)+".")}
+ else if(b.id==="cp"){try{await navigator.clipboard.writeText(ficha());toast("Ficha copiada.")}catch(err){toast("Não consegui copiar.")}}
+ else if(b.id==="wa"){const t=ficha();if(navigator.share){try{await navigator.share({text:t});return}catch(err){if(err&&err.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}
+ else if(b.dataset.out){const L=logs(),i=+b.dataset.i;if(L[i]){L[i].out=b.dataset.out;setLogs(L);drawLog();toast("Revisão guardada.")}}
+ else if(b.dataset.del){const L=logs(),i=+b.dataset.del;if(L[i]&&confirm(`Remover "${L[i].n}" do diário?`)){L.splice(i,1);setLogs(L);drawLog()}}
+});
+document.addEventListener("change",e=>{const c=e.target.dataset.cf;if(c){st.cf[c]=e.target.checked;render()}});
+document.addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;st[f]=e.target.value;save();if(f==="n")return});
+draw();drawLog();
+}
+</script>
+</body>
+</html>
